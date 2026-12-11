@@ -24,6 +24,8 @@ const SLUG_BY_NAME = {
   "Bank Alfalah": "alfalah",
   "Standard Chartered": "scb",
   "Askari Bank": "askari",
+  Raqami: "raqami",
+  "Mashreq Bank": "mashreq",
 };
 
 /**
@@ -48,6 +50,8 @@ const SLUG_BY_ALIAS = [
   ["standardchartered", "scb"],
   ["scb", "scb"],
   ["askari", "askari"],
+  ["raqami", "raqami"],
+  ["mashreq", "mashreq"],
 ];
 
 /**

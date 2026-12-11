@@ -4,6 +4,8 @@
 
 /** Banks offered when adding an account. Each has a logo in public/banks (see lib/bankLogos.js). */
 export const BANKS = [
+  "Mashreq Bank",
+  "Raqami",
   "HBL",
   "MCB",
   "UBL",

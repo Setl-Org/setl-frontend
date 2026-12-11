@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "http://35.168.137.68/api/v1/:path*"
+      "destination": "http://34.237.38.123/api/v1/:path*"
     },
     {
       "source": "/api/external/v1/:path*",
-      "destination": "http://35.168.137.68/api/external/v1/:path*"
+      "destination": "http://34.237.38.123/api/external/v1/:path*"
     },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]

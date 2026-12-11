@@ -3,10 +3,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowLeftRight, Check, RotateCcw } from "lucide-react";
 import { InstitutionLogo } from "./InstitutionLogo";
 
-const INSTITUTIONS = ["HBL", "Meezan Bank", "UBL", "MCB", "JazzCash", "SadaPay"];
+const INSTITUTIONS = ["Mashreq Bank", "Raqami", "HBL", "Meezan Bank", "UBL", "MCB", "JazzCash", "SadaPay"];
 
 /** Example accounts per institution. Illustrative only, and labelled as an example in the sheet. */
 const ACCOUNTS = {
+  "Mashreq Bank": [{ name: "Current account", type: "current", mask: "6042" }],
+  Raqami: [{ name: "Digital account", type: "current", mask: "1187" }],
   HBL: [{ name: "Current account", type: "current", mask: "4521" }],
   "Meezan Bank": [
     { name: "Salary account", type: "current", mask: "2324" },
@@ -33,8 +35,8 @@ const EASE = [0.16, 1, 0.3, 1];
 export function ConnectSheet({ glass = true }) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState("choose"); // choose | consent | done
-  const [bank, setBank] = useState("Meezan Bank");
-  const [picked, setPicked] = useState(() => ACCOUNTS["Meezan Bank"].map((a) => a.mask));
+  const [bank, setBank] = useState(null); // no institution is preselected
+  const [picked, setPicked] = useState([]);
   const accounts = ACCOUNTS[bank] ?? [];
 
   function choose(name) {
@@ -96,10 +98,11 @@ export function ConnectSheet({ glass = true }) {
             </ul>
             <button
               type="button"
+              disabled={!bank}
               onClick={() => setStep("consent")}
-              className="mt-5 flex h-12 w-full items-center justify-center rounded-full bg-[#141414] text-sm font-medium text-white transition-colors hover:bg-[#2a2a2a]"
+              className="mt-5 flex h-12 w-full items-center justify-center rounded-full bg-[#141414] text-sm font-medium text-white transition-colors hover:bg-[#2a2a2a] disabled:opacity-40 disabled:hover:bg-[#141414]"
             >
-              Continue with {bank}
+              {bank ? `Continue with ${bank}` : "Choose an institution"}
             </button>
             <p className="mt-3 text-center text-xs leading-relaxed text-[#6b6b66]">
               This is an example. Setl never sees a bank password.
@@ -211,7 +214,8 @@ export function ConnectSheet({ glass = true }) {
             <button
               type="button"
               onClick={() => {
-                choose(bank);
+                setBank(null);
+                setPicked([]);
                 setStep("choose");
               }}
               className="mt-4 inline-flex items-center gap-1.5 rounded-full text-sm font-medium underline-offset-4 hover:underline"
