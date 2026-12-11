@@ -32,7 +32,7 @@ export function ExploreCard({ title, description, actionLabel, onAction, actionT
   );
 }
 
-const ART_BANKS = ["HBL", "Meezan Bank", "UBL", "NayaPay", "Bank Alfalah"];
+const ART_BANKS = ["Mashreq Bank", "Raqami", "HBL", "Meezan Bank", "UBL"];
 
 /** A connect sheet, like the one end users see. */
 export function ConnectSheetArt() {
@@ -45,7 +45,7 @@ export function ConnectSheetArt() {
       </div>
       <div className="mt-3 flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[11.5px] text-ink-subtle">
         <Search className="h-3.5 w-3.5" />
-        Search 12 institutions
+        Search 14 institutions
       </div>
       <ul className="mt-3 space-y-1">
         {ART_BANKS.map((b, i) => (

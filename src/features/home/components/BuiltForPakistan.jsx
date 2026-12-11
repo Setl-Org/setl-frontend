@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { InstitutionLogo } from "./InstitutionLogo";
 import { SetlMark } from "./SetlMark";
 
-const LEFT = ["HBL", "Meezan Bank", "UBL", "MCB", "Bank Alfalah", "Askari Bank"];
-const RIGHT = ["JazzCash", "Easypaisa", "NayaPay", "SadaPay", "Faysal Bank", "Standard Chartered"];
+const LEFT = ["Mashreq Bank", "Raqami", "HBL", "Meezan Bank", "UBL", "MCB", "Bank Alfalah"];
+const RIGHT = ["Askari Bank", "JazzCash", "Easypaisa", "NayaPay", "SadaPay", "Faysal Bank", "Standard Chartered"];
 
 function Pill({ name }) {
   return (

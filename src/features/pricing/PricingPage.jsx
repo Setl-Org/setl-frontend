@@ -47,7 +47,7 @@ export function PricingPage() {
     <MarketingShell>
       <PageHero
         title="Simple pricing for the API."
-        description="A monthly subscription for the connection, or an annual enterprise agreement. No customers are billed yet. These are the prices we publish."
+        description="A monthly subscription for the connection, or an annual enterprise agreement. No customers are billed yet. Pricing is coming soon."
         titleClassName="max-w-[13ch]"
       />
 
@@ -55,8 +55,8 @@ export function PricingPage() {
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-2 lg:pt-24">
           <article className="flex flex-col rounded-[32px] bg-white p-8 ring-1 ring-[#eee8f6] sm:p-10">
             <h2 className="text-lg font-semibold">API</h2>
-            <p className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">PKR 80,000–100,000</p>
-            <p className="mt-2 text-sm text-[#6b6b66]">per month, billed monthly or annually</p>
+            <p className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Coming soon</p>
+            <p className="mt-2 text-sm text-[#6b6b66]">monthly subscription</p>
             <ul className="mb-10 mt-8 space-y-3">
               {API_POINTS.map((p) => (
                 <Point key={p}>{p}</Point>
@@ -70,8 +70,8 @@ export function PricingPage() {
           <article className="on-dark relative isolate flex flex-col overflow-hidden rounded-[32px] p-8 text-white sm:p-10" style={{ background: FIELD }}>
             <SetlMark strokeWidth={1.1} className="pointer-events-none absolute -right-28 -top-28 -z-10 h-[460px] w-[460px] text-white/[0.12]" />
             <h2 className="text-lg font-semibold">Enterprise</h2>
-            <p className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">From PKR 3 million</p>
-            <p className="mt-2 text-sm text-white/70">per year</p>
+            <p className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Coming soon</p>
+            <p className="mt-2 text-sm text-white/70">annual agreement</p>
             <ul className="mb-10 mt-8 space-y-3">
               {ENTERPRISE_POINTS.map((p) => (
                 <Point key={p} onDark>

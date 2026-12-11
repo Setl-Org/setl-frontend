@@ -73,6 +73,8 @@ export const PANEL_ITEMS = [
  * lib/bankLogos.js so each one gets its real tile.
  */
 export const FEATURED_INSTITUTIONS = [
+  { name: "Mashreq Bank", type: "bank", app: "Mashreq Pakistan" },
+  { name: "Raqami", type: "bank", app: "Raqami" },
   { name: "HBL", type: "bank", app: "HBL Mobile" },
   { name: "Meezan Bank", type: "bank", app: "Meezan Mobile" },
   { name: "MCB", type: "bank", app: "MCB Live" },

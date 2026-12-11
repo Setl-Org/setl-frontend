@@ -252,14 +252,14 @@ export function HomePage() {
               </Link>
             </div>
             <div className="flex flex-col justify-end border-t border-[#eee8f6] p-8 sm:p-10 lg:border-l lg:border-t-0">
-              <p className="text-sm font-medium text-[#6b6b66]">API, per month</p>
-              <p className="mt-2 whitespace-nowrap text-4xl font-semibold tracking-[-0.035em] sm:text-[44px]">PKR 80–100k</p>
+              <p className="text-sm font-medium text-[#6b6b66]">API, monthly</p>
+              <p className="mt-2 whitespace-nowrap text-4xl font-semibold tracking-[-0.035em] sm:text-[44px]">Coming soon</p>
               <p className="mt-3 text-sm leading-relaxed text-[#3f3f3f]">Connect, accounts, transactions, and profile</p>
             </div>
             <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden p-8 text-white sm:p-10" style={{ background: FIELD }}>
               <SetlMark strokeWidth={1.1} className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[340px] w-[340px] text-white/[0.14]" />
-              <p className="text-sm font-medium text-white/75">Enterprise, per year</p>
-              <p className="mt-2 whitespace-nowrap text-4xl font-semibold tracking-[-0.035em] sm:text-[44px]">From PKR 3M</p>
+              <p className="text-sm font-medium text-white/75">Enterprise, annual</p>
+              <p className="mt-2 whitespace-nowrap text-4xl font-semibold tracking-[-0.035em] sm:text-[44px]">Coming soon</p>
               <p className="mt-3 text-sm leading-relaxed text-white/85">A contracted integration as bank access opens</p>
             </div>
           </div>

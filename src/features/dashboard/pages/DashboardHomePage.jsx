@@ -110,7 +110,7 @@ export function DashboardHomePage() {
           <div className="space-y-5">
             <ExploreCard
               title="Accounts"
-              description="Add bank and wallet accounts from 12 Pakistani institutions, then see them in one place."
+              description="Add bank and wallet accounts from 14 Pakistani institutions, then see them in one place."
               actionLabel="Add account"
               actionIcon={Plus}
               onAction={openAddAccount}
