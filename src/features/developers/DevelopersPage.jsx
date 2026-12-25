@@ -53,7 +53,30 @@ const TOKEN_RES = `{
 }`;
 
 const ACCOUNTS = `GET /api/external/v1/accounts
-Authorization: Bearer ACCESS_TOKEN`;
+Authorization: Bearer ACCESS_TOKEN
+
+{
+  "success": true,
+  "data": {
+    "accounts": [
+      {
+        "id": "b81d4f2a-0c6e-4a37-8d59-2e4f9a1c7b06",
+        "accountName": "Salary account",
+        "bankName": "HBL",
+        "accountType": "savings",
+        "status": "active",
+        "mask": "••••4521",
+        "lastImportedAt": "2026-03-03T09:15:00.000Z"
+      }
+    ]
+  },
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 1,
+    "totalItems": 1,
+    "itemsPerPage": 10
+  }
+}`;
 
 const TRANSACTIONS = `GET /api/external/v1/transactions?limit=20
 Authorization: Bearer ACCESS_TOKEN
@@ -63,8 +86,9 @@ Authorization: Bearer ACCESS_TOKEN
   "data": {
     "transactions": [
       {
-        "id": "6740f1c2ab",
+        "id": "3f9c2a7e-5b1d-4c8a-9e2f-7a1b6d4c0e93",
         "date": "2026-03-02",
+        "accountId": "b81d4f2a-0c6e-4a37-8d59-2e4f9a1c7b06",
         "account": "HBL",
         "description": "Salary",
         "amount": 185000,
@@ -79,6 +103,18 @@ Authorization: Bearer ACCESS_TOKEN
     "totalPages": 1,
     "totalItems": 1,
     "itemsPerPage": 20
+  }
+}`;
+
+const SYNC = `GET /api/external/v1/transactions/sync?limit=100&cursor=NEXT_CURSOR
+Authorization: Bearer ACCESS_TOKEN
+
+{
+  "success": true,
+  "data": {
+    "transactions": [],
+    "next_cursor": "eyJ0Ijox…",
+    "has_more": false
   }
 }`;
 
@@ -200,6 +236,11 @@ export function DevelopersPage() {
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-mono text-[13px]">GET</td>
+                    <td className="px-4 py-3 font-mono text-[13px]">/api/external/v1/transactions/sync</td>
+                    <td className="px-4 py-3">transactions:read</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-mono text-[13px]">GET</td>
                     <td className="px-4 py-3 font-mono text-[13px]">/api/external/v1/transactions/:id</td>
                     <td className="px-4 py-3">transactions:read</td>
                   </tr>
@@ -217,6 +258,12 @@ export function DevelopersPage() {
             <div className="mt-4 space-y-4">
               <CodeSample label="GET /api/external/v1/accounts" code={ACCOUNTS} />
               <CodeSample label="GET /api/external/v1/transactions" code={TRANSACTIONS} />
+              <CodeSample label="GET /api/external/v1/transactions/sync" code={SYNC} />
+            </div>
+            <div className="mt-4 space-y-2 text-sm leading-relaxed text-[#3f3f3f]">
+              <p>Use sync to get new and changed transactions. Send the first request without a cursor. Save next_cursor, and send it with the next request. Repeat while has_more is true.</p>
+              <p>Save rows by id, because a changed row comes again. A change appears after a delay of a few seconds. Sync does not report deleted rows.</p>
+              <p>If sync returns 400 because the shared accounts changed, start again without a cursor.</p>
             </div>
           </section>
 

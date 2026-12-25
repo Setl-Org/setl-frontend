@@ -38,7 +38,7 @@ export const TOKEN_LIFETIMES = [
 ];
 
 export const SCOPED_ENDPOINTS = [
-  ["transactions:read", "GET /transactions, GET /transactions/:id"],
+  ["transactions:read", "GET /transactions, GET /transactions/sync, GET /transactions/:id"],
   ["accounts:read", "GET /accounts"],
   ["profile:read", "GET /profile"],
 ];

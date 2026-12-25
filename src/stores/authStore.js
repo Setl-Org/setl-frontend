@@ -31,6 +31,7 @@ export const useAuthStore = create((set, get) => ({
     set({ user: null, isAuthenticated: false });
   },
   refreshProfile: async () => {
+    if (!localStorage.getItem("authToken")) return null;
     try {
       const res = await api.get("/profile");
       const user = res.data?.data?.user;
@@ -53,3 +54,18 @@ export const useAuthStore = create((set, get) => ({
     return user;
   },
 }));
+
+/**
+ * Ends the session when the API no longer accepts the stored token.
+ * A 404 on GET /profile means that the user ID in the token does not exist.
+ * A reply to an older token does not end a newer session.
+ */
+api.interceptors.response.use(undefined, (error) => {
+  const { config, response } = error;
+  const token = localStorage.getItem("authToken");
+  const isCurrent = token && config?.headers?.Authorization === `Bearer ${token}`;
+  const isDeadSession =
+    response?.status === 401 || (response?.status === 404 && config?.method === "get" && config?.url === "/profile");
+  if (isCurrent && isDeadSession) useAuthStore.getState().logout();
+  return Promise.reject(error);
+});

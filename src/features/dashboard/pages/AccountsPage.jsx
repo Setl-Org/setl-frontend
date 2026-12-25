@@ -168,7 +168,7 @@ export function AccountsPage() {
           caption="Accounts"
           columns={columns}
           rows={rows}
-          rowKey={(a) => a._id}
+          rowKey={(a) => a.id ?? a._id}
           loading={accounts.status === "loading"}
           defaultSort={{ id: "account", dir: "asc" }}
           minWidth={900}

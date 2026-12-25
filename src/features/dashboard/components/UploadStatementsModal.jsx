@@ -67,12 +67,13 @@ export function UploadStatementsModal({ open, onOpenChange, accounts, onUploaded
     }
     setFileError("");
 
-    const account = accounts.find((a) => String(a._id) === String(data.accountId));
+    const account = accounts.find((a) => String(a.id ?? a._id) === data.accountId);
 
     const formData = new FormData();
     formData.append("file", file);
     formData.append("bank_name", account?.bankName || "Unknown Bank");
-    if (user?._id) formData.append("user_id", user._id);
+    const userId = user?.id ?? user?._id;
+    if (userId) formData.append("user_id", userId);
     if (data.accountId) formData.append("account_id", data.accountId);
     if (data.startDate) formData.append("start_date", data.startDate);
     if (data.endDate) formData.append("end_date", data.endDate);
@@ -103,7 +104,7 @@ export function UploadStatementsModal({ open, onOpenChange, accounts, onUploaded
             <SelectInput {...register("accountId")}>
               <option value="">Choose an account</option>
               {accounts.map((acc) => (
-                <option key={acc._id} value={acc._id}>
+                <option key={acc.id ?? acc._id} value={acc.id ?? acc._id}>
                   {acc.accountName} · {acc.bankName} {maskAccountNumber(acc.accountNumber)}
                 </option>
               ))}

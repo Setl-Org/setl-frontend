@@ -21,11 +21,13 @@ const CONNECT_FLOW = `const session = await fetch("${API_BASE_FOR_DOCS}/oauth/co
     client_secret: process.env.SETL_CLIENT_SECRET,
     redirect_uri: "https://yourapp.com/callback",
     scope: "accounts:read transactions:read",
+    state, // a random value that you save for this customer
   }),
 });
 const { connect_url } = (await session.json()).data;
 
-// After the customer approves, your redirect receives ?code=
+// After the customer approves, your redirect receives ?code= and ?state=
+// Reject the request if state is not the value that you saved.
 await fetch("${API_BASE_FOR_DOCS}/oauth/token", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
@@ -33,6 +35,19 @@ await fetch("${API_BASE_FOR_DOCS}/oauth/token", {
     grant_type: "authorization_code",
     code,
     redirect_uri: "https://yourapp.com/callback",
+    client_id: process.env.SETL_CLIENT_ID,
+    client_secret: process.env.SETL_CLIENT_SECRET,
+  }),
+});
+
+// The access token expires after 1 hour. Refresh it, and save the new
+// refresh_token: the old one stops working.
+await fetch("${API_BASE_FOR_DOCS}/oauth/token", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    grant_type: "refresh_token",
+    refresh_token,
     client_id: process.env.SETL_CLIENT_ID,
     client_secret: process.env.SETL_CLIENT_SECRET,
   }),
@@ -49,14 +64,22 @@ const PYTHON = `import requests, pandas as pd
 API_KEY = "setl_dev_<your_key>"
 BASE = "${EXTERNAL_API_BASE}"
 
-res = requests.get(
-    f"{BASE}/transactions",
-    headers={"Authorization": f"Bearer {API_KEY}"},
-)
-res.raise_for_status()
-rows = res.json()["data"]["transactions"]
+# Save rows by id: sync sends a row again when it changes.
+rows, cursor = {}, None  # save the cursor for your next run
+while True:
+    res = requests.get(
+        f"{BASE}/transactions/sync",
+        headers={"Authorization": f"Bearer {API_KEY}"},
+        params={"cursor": cursor} if cursor else {},
+    )
+    res.raise_for_status()
+    data = res.json()["data"]
+    rows.update({t["id"]: t for t in data["transactions"]})
+    cursor = data["next_cursor"]
+    if not data["has_more"]:
+        break
 
-pd.DataFrame(rows).to_excel("transactions.xlsx", index=False)
+pd.DataFrame(list(rows.values())).to_excel("transactions.xlsx", index=False)
 print(f"Wrote {len(rows)} transactions to transactions.xlsx")`;
 
 /** API reference - endpoints and samples on the left, the OAuth flow and lifetimes in the rail. */
