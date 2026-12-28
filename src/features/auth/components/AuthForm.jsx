@@ -1,8 +1,9 @@
+import { forwardRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Mail, Lock, User } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -13,6 +14,34 @@ import { loginSchema, signUpSchema } from "../schemas/authSchemas";
 import api from "@/lib/api";
 
 const MODES = { signIn: "signIn", signUp: "signUp" };
+
+/** Password input with a button that shows or hides the typed value. */
+const PasswordInput = forwardRef((props, ref) => {
+  const [visible, setVisible] = useState(false);
+  const Icon = visible ? EyeOff : Eye;
+
+  return (
+    <>
+      <Input
+        ref={ref}
+        type={visible ? "text" : "password"}
+        placeholder="••••••••"
+        className="pl-9 pr-10"
+        {...props}
+      />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        aria-label={visible ? "Hide password" : "Show password"}
+        className="absolute right-1 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet"
+      >
+        <Icon className="h-4 w-4" />
+      </button>
+    </>
+  );
+});
+
+PasswordInput.displayName = "PasswordInput";
 
 /**
  * AuthForm - Email/password form for sign in or sign up.
@@ -112,12 +141,7 @@ export function AuthForm({ mode, onSubmit }) {
       >
         <div className="relative">
           <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            type="password"
-            placeholder="••••••••"
-            className="pl-9"
-            {...register("password")}
-          />
+          <PasswordInput {...register("password")} />
         </div>
       </FormField>
       {isSignUp && (
@@ -129,12 +153,7 @@ export function AuthForm({ mode, onSubmit }) {
         >
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              type="password"
-              placeholder="••••••••"
-              className="pl-9"
-              {...register("confirmPassword")}
-            />
+            <PasswordInput {...register("confirmPassword")} />
           </div>
         </FormField>
       )}
